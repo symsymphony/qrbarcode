@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Daftar QR Code Produk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- QRCode.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background: #f7f7f7;
+    }
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+    }
+    .card {
+        background: #fff;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    .name {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 4px;
+    }
+    .price {
+        font-size: 16px;
+        color: #333;
+        margin-bottom: 10px;
+    }
+    .qrcode {
+        margin: auto;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Daftar QR Code Produk</h1>
+
+<div class="container">
+
+    <div class="card">
+        <div class="name">Talk-o Tempe</div>
+        <div class="price">Rp 30.000</div>
+        <div id="qr001" class="qrcode"></div>
+    </div>
+
+    <div class="card">
+        <div class="name">Kancil Crunch</div>
+        <div class="price">Rp 25.000</div>
+        <div id="qr002" class="qrcode"></div>
+    </div>
+
+    <div class="card">
+        <div class="name">Chonk It</div>
+        <div class="price">Rp 20.000</div>
+        <div id="qr003" class="qrcode"></div>
+    </div>
+
+    <div class="card">
+        <div class="name">Matcha Cih</div>
+        <div class="price">Rp 18.000</div>
+        <div id="qr004" class="qrcode"></div>
+    </div>
+
+    <div class="card">
+        <div class="name">Spill The Tea</div>
+        <div class="price">Rp 10.000</div>
+        <div id="qr005" class="qrcode"></div>
+    </div>
+
+    <div class="card">
+        <div class="name">Deers have ears</div>
+        <div class="price">Rp 10.000</div>
+        <div id="qr006" class="qrcode"></div>
+    </div>
+
+    <div class="card">
+        <div class="name">Bracelet Bowl</div>
+        <div class="price">Rp 5.000</div>
+        <div id="qr007" class="qrcode"></div>
+    </div>
+
+    <div class="card">
+        <div class="name">Mr & Mrs Kancil</div>
+        <div class="price">Rp 12.000</div>
+        <div id="qr008" class="qrcode"></div>
+    </div>
+
+    <div class="card">
+        <div class="name">Aromatic Kandle</div>
+        <div class="price">Rp 35.000</div>
+        <div id="qr009" class="qrcode"></div>
+    </div>
+
+    <div class="card">
+        <div class="name">Kancil's Harvest</div>
+        <div class="price">Rp 15.000</div>
+        <div id="qr010" class="qrcode"></div>
+    </div>
+
+</div>
+
+<script>
+    const baseURL = "https://script.google.com/macros/s/AKfycbx8OFXYEdsE4y3MzKJVaBqBo9k0UqzEsABOKISkuh5zeNtmJA088z3Lu9u4vKxRJ_zrJQ/exec";
+
+    const ids = ["001","002","003","004","005","006","007","008","009","010"];
+
+    ids.forEach(id => {
+        new QRCode(document.getElementById("qr" + id), {
+            text: baseURL + id,
+            width: 160,
+            height: 160,
+            colorDark : "#000000",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+    });
+</script>
+
+</body>
+</html>
